@@ -7,7 +7,8 @@
  * @returns {Array} Example: const a = ["x", "y"]; customPush(a, "z") -> ["x", "y", "z"]
  */
 function customPush(arr, item) {
-  // TODO: Implement function without using .push()
+  arr[arr.length] = item;
+  return arr;
 }
 
 /**
@@ -19,7 +20,10 @@ function customPush(arr, item) {
  * @returns {Array} Example: const a = [10, 20, 30]; customPop(a) -> [10, 20]
  */
 function customPop(arr) {
-  // TODO: Implement function without using .pop()
+  if (arr.length > 0) {
+    arr.length -= 1;
+  }
+  return arr;
 }
 
 /**
@@ -30,7 +34,16 @@ function customPop(arr) {
  * @returns {Array} Example: const a = ["A", "B", "C"]; customShift(a) -> ["B", "C"]
  */
 function customShift(arr) {
-  // TODO: Implement function without using .shift()
+  if (arr.length === 0) {
+    return arr;
+  }
+
+  for (let index = 1; index < arr.length; index += 1) {
+    arr[index - 1] = arr[index];
+  }
+
+  arr.length -= 1;
+  return arr;
 }
 
 /**
@@ -41,7 +54,14 @@ function customShift(arr) {
  * @returns {Array} Example: const a = ["B", "C"]; customUnshift(a, "A") -> ["A", "B", "C"]
  */
 function customUnshift(arr, item) {
-  // TODO: Implement function without using .unshift()
+  arr.length += 1;
+
+  for (let index = arr.length - 1; index > 0; index -= 1) {
+    arr[index] = arr[index - 1];
+  }
+
+  arr[0] = item;
+  return arr;
 }
 
 /**
@@ -52,7 +72,15 @@ function customUnshift(arr, item) {
  * @returns {number[]} Example: ([-3, 0, 5, -1, 12, 8]) -> [5, 12, 8]
  */
 function collectPositiveNumbers(numbers) {
-  // TODO: Implement function using .push()
+  const positiveNumbers = [];
+
+  for (const number of numbers) {
+    if (number > 0) {
+      positiveNumbers.push(number);
+    }
+  }
+
+  return positiveNumbers;
 }
 
 /**
@@ -65,7 +93,14 @@ function collectPositiveNumbers(numbers) {
  * @returns {Array} Example: (["open", "edit", "save", "close"], 2) -> ["open", "edit"]
  */
 function undoLastActions(history, steps) {
-  // TODO: Implement function using .pop()
+  let remainingSteps = Math.max(0, Math.floor(steps));
+
+  while (remainingSteps > 0 && history.length > 0) {
+    history.pop();
+    remainingSteps -= 1;
+  }
+
+  return history;
 }
 
 /**
@@ -78,7 +113,15 @@ function undoLastActions(history, steps) {
  * @returns {Array} Example: const q = ["Task1", "Task2", "Task3"]; processQueue(q, 2) -> ["Task1", "Task2"] (q стає ["Task3"])
  */
 function processQueue(queue, count) {
-  // TODO: Implement function using .shift()
+  const processedItems = [];
+  let remainingItems = Math.max(0, Math.floor(count));
+
+  while (remainingItems > 0 && queue.length > 0) {
+    processedItems.push(queue.shift());
+    remainingItems -= 1;
+  }
+
+  return processedItems;
 }
 
 /**
@@ -89,7 +132,11 @@ function processQueue(queue, count) {
  * @returns {Array} Example: (["C", "D"], ["A", "B"]) -> ["A", "B", "C", "D"]
  */
 function prependPriorityItems(items, priorityItems) {
-  // TODO: Implement function here
+  for (let index = priorityItems.length - 1; index >= 0; index -= 1) {
+    items.unshift(priorityItems[index]);
+  }
+
+  return items;
 }
 
 module.exports = {
